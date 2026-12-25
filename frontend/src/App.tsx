@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { MotionConfig, motion } from 'framer-motion'
 import Palette from './Palette'
+import { Ribbon, Scenery, Timeline } from './Motion'
 
 type Project = { id: number; title: string; summary: string; stack: string; period: string }
 type Experience = { id: number; role: string; org: string; period: string; detail: string }
@@ -12,8 +13,8 @@ const get = async <T,>(path: string): Promise<T> => {
   return r.json()
 }
 type Repo = { name: string; html_url: string; language: string | null; pushed_at: string }
-const rise = { initial: { opacity: 0, y: 30 }, whileInView: { opacity: 1, y: 0 }, viewport: { once: true }, transition: { duration: 0.5 } }
-const card = 'rounded-3xl bg-white/80 p-6 shadow-lg transition hover:-translate-y-1'
+const rise = { initial: { opacity: 0, y: 30 }, whileInView: { opacity: 1, y: 0 }, viewport: { once: false, amount: 0.2 }, transition: { duration: 0.6 } }
+const card = 'rounded-3xl bg-white/80 p-6 shadow-lg hover:shadow-2xl'
 const heading = 'mt-16 mb-6 font-serif text-3xl'
 
 export default function App() {
@@ -47,8 +48,9 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-    <main className="min-h-screen bg-gradient-to-br from-pink-100 via-purple-100 to-orange-100 px-6 py-16 text-purple-950">
-      <div className="mx-auto max-w-4xl">
+    <main className="min-h-screen bg-gradient-to-br from-pink-100 via-purple-100 to-orange-100 overflow-x-clip px-6 py-16 text-purple-950">
+      <Scenery />
+      <div className="relative mx-auto max-w-4xl">
         <p className="font-semibold">✿ Priyanka Chavan · Mumbai</p>
         <motion.h1 initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} className="mt-4 font-serif text-5xl">Hi, I’m Priyanka. I make <em className="text-pink-700">thoughtful</em> things with code.</motion.h1>
         <p className="mt-4 max-w-2xl text-lg">Computer Engineering student with hands-on experience in full-stack development and Java through internships, academic projects and open source contributions. Focused on backend development and building web applications.</p>
@@ -60,6 +62,7 @@ export default function App() {
         </p>
         <p className="mt-8">{status}</p>
 
+        <Ribbon words="Java ✿ Spring Boot ✿ React ✿ PostgreSQL" />
         <h2 id="projects" className={heading}>Projects</h2>
         <div className="mb-6 flex flex-wrap gap-2">
           {filters.map(f => (
@@ -68,8 +71,8 @@ export default function App() {
           ))}
         </div>
         <div className="grid gap-6 sm:grid-cols-2">
-          {projects.filter(uses).map(p => (
-            <motion.div key={p.id} id={`project-${p.id}`} layout {...rise}><article className={`${card} h-full`}>
+          {projects.filter(uses).map((p, i) => (
+            <motion.div key={p.id} id={`project-${p.id}`} layout {...rise} initial={{ opacity: 0, x: i % 2 ? 60 : -60, rotate: i % 2 ? 2 : -2 }} whileInView={{ opacity: 1, x: 0, rotate: 0 }} whileHover={{ y: -8 }}><article className={`${card} h-full`}>
               <h3 className="font-serif text-2xl">{p.title}</h3>
               <p className="text-sm">{p.period}</p>
               <p className="mt-2">{p.summary}</p>
@@ -78,8 +81,9 @@ export default function App() {
           ))}
         </div>
 
+        <Ribbon words="Build ✿ Learn ✿ Ship ✿ Repeat" reverse />
         <h2 id="experience" className={heading}>Experience</h2>
-        <div className="space-y-4">
+        <Timeline>
           {experience.map(e => (
             <motion.article key={e.id} {...rise} className={card}>
               <h3 className="font-serif text-xl">{e.role}</h3>
@@ -87,7 +91,7 @@ export default function App() {
               <p className="mt-2">{e.detail}</p>
             </motion.article>
           ))}
-        </div>
+        </Timeline>
 
         <h2 id="skills" className={heading}>Skills</h2>
         <div className="grid gap-4 sm:grid-cols-2">
