@@ -20,7 +20,7 @@ export default function App() {
   const [stops, setStops] = useState<Stop[]>([])
   const [skills, setSkills] = useState<Skill[]>([])
   const [picked, setPicked] = useState('')
-  const [status, setStatus] = useState('Loading…')
+  const [status, setStatus] = useState('Loading… the free server can take about a minute to wake up.')
 
   const [repos, setRepos] = useState<Repo[]>([])
   const [open, setOpen] = useState(false)
