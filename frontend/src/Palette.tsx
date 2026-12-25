@@ -29,7 +29,7 @@ export default function Palette({ close }: { close: () => void }) {
         <input autoFocus aria-label="Search projects" value={q} onChange={e => setQ(e.target.value)} placeholder="Try java, ocr, attendance…"
           className="w-full rounded-full border-2 border-pink-300 bg-white px-5 py-3 outline-pink-600" />
         <div className="mt-3 flex flex-wrap gap-3 text-sm font-semibold text-pink-700">
-          {['projects', 'experience', 'skills', 'github'].map(s => <button key={s} className="cursor-pointer capitalize" onClick={() => jump(s)}>{s}</button>)}
+          {['projects', 'journey', 'skills', 'github'].map(s => <button key={s} className="cursor-pointer capitalize" onClick={() => jump(s)}>{s}</button>)}
           <button className="ml-auto cursor-pointer" onClick={close}>Close (Esc)</button>
         </div>
         {error && <p className="mt-3">Search is unavailable right now.</p>}

@@ -1,1 +1,8 @@
 @import "tailwindcss";
+@keyframes ride { from { left: 0 } to { left: calc(100% - 1rem) } }
+@keyframes slide { to { transform: translateX(-25%) } }
+.rider { animation: ride 6s ease-in-out infinite alternate }
+.slide { animation: slide 18s linear infinite }
+.slide-back { animation: slide 22s linear infinite reverse }
+.conveyor:hover > div { animation-play-state: paused }
+@media (prefers-reduced-motion: reduce) { .rider, .slide, .slide-back { animation: none } }

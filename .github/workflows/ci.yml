@@ -15,7 +15,7 @@ jobs:
       - uses: actions/checkout@v4
       - run: docker compose up -d --build
       - run: curl --retry 30 --retry-delay 3 --retry-all-errors -fsS http://localhost:3000/api/projects
-      - run: curl -fsS http://localhost:3000/api/experience http://localhost:3000/api/skills
+      - run: curl -fsS http://localhost:3000/api/journey http://localhost:3000/api/experience http://localhost:3000/api/skills
       - run: curl -fsS "http://localhost:3000/api/search?q=jav" | grep MailOps
       - run: curl -fsS http://localhost:3000/api/github
       - if: failure()
