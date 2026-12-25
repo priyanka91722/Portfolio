@@ -1,4 +1,6 @@
 import { useEffect, useState } from 'react'
+import { MotionConfig, motion } from 'framer-motion'
+import Palette from './Palette'
 
 type Project = { id: number; title: string; summary: string; stack: string; period: string }
 type Experience = { id: number; role: string; org: string; period: string; detail: string }
@@ -9,6 +11,8 @@ const get = async <T,>(path: string): Promise<T> => {
   if (!r.ok) throw new Error(path)
   return r.json()
 }
+type Repo = { name: string; html_url: string; language: string | null; pushed_at: string }
+const rise = { initial: { opacity: 0, y: 30 }, whileInView: { opacity: 1, y: 0 }, viewport: { once: true }, transition: { duration: 0.5 } }
 const card = 'rounded-3xl bg-white/80 p-6 shadow-lg transition hover:-translate-y-1'
 const heading = 'mt-16 mb-6 font-serif text-3xl'
 
@@ -18,6 +22,19 @@ export default function App() {
   const [skills, setSkills] = useState<Skill[]>([])
   const [picked, setPicked] = useState('')
   const [status, setStatus] = useState('Loading…')
+
+  const [repos, setRepos] = useState<Repo[]>([])
+  const [open, setOpen] = useState(false)
+
+  useEffect(() => {
+    get<Repo[]>('/api/github').then(setRepos).catch(() => {})
+    const onKey = (e: KeyboardEvent) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); setOpen(o => !o) }
+      if (e.key === 'Escape') setOpen(false)
+    }
+    addEventListener('keydown', onKey)
+    return () => removeEventListener('keydown', onKey)
+  }, [])
 
   useEffect(() => {
     Promise.all([get<Project[]>('/api/projects'), get<Experience[]>('/api/experience'), get<Skill[]>('/api/skills')])
@@ -29,12 +46,13 @@ export default function App() {
   const filters = ['Java', 'Python', 'React.js', 'Node.js', 'MongoDB', 'PostgreSQL']
 
   return (
+    <MotionConfig reducedMotion="user">
     <main className="min-h-screen bg-gradient-to-br from-pink-100 via-purple-100 to-orange-100 px-6 py-16 text-purple-950">
       <div className="mx-auto max-w-4xl">
         <p className="font-semibold">✿ Priyanka Chavan · Mumbai</p>
-        <h1 className="mt-4 font-serif text-5xl">Hi, I’m Priyanka. I make <em className="text-pink-700">thoughtful</em> things with code.</h1>
+        <motion.h1 initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} className="mt-4 font-serif text-5xl">Hi, I’m Priyanka. I make <em className="text-pink-700">thoughtful</em> things with code.</motion.h1>
         <p className="mt-4 max-w-2xl text-lg">Computer Engineering student with hands-on experience in full-stack development and Java through internships, academic projects and open source contributions. Focused on backend development and building web applications.</p>
-        <p className="mt-4 font-semibold">B.E. Computer Engineering, St. Francis Institute of Technology, 2023 – 2027 · CGPA 8.71</p>
+        <p className="mt-4 font-semibold">B.E. Computer Engineering, St. Francis Institute of Technology, 2023 – 2027</p>
         <p className="mt-4 flex flex-wrap gap-4 font-semibold text-pink-700">
           <a href="mailto:priyankachavan220406@gmail.com">Email</a>
           <a href="https://linkedin.com/in/priyankachavan220406">LinkedIn</a>
@@ -42,7 +60,7 @@ export default function App() {
         </p>
         <p className="mt-8">{status}</p>
 
-        <h2 className={heading}>Projects</h2>
+        <h2 id="projects" className={heading}>Projects</h2>
         <div className="mb-6 flex flex-wrap gap-2">
           {filters.map(f => (
             <button key={f} aria-pressed={picked === f} onClick={() => setPicked(picked === f ? '' : f)}
@@ -51,33 +69,46 @@ export default function App() {
         </div>
         <div className="grid gap-6 sm:grid-cols-2">
           {projects.filter(uses).map(p => (
-            <article key={p.id} className={card}>
+            <motion.div key={p.id} id={`project-${p.id}`} layout {...rise}><article className={`${card} h-full`}>
               <h3 className="font-serif text-2xl">{p.title}</h3>
               <p className="text-sm">{p.period}</p>
               <p className="mt-2">{p.summary}</p>
               <p className="mt-4 text-sm font-semibold text-pink-700">{p.stack}</p>
-            </article>
+            </article></motion.div>
           ))}
         </div>
 
-        <h2 className={heading}>Experience</h2>
+        <h2 id="experience" className={heading}>Experience</h2>
         <div className="space-y-4">
           {experience.map(e => (
-            <article key={e.id} className={card}>
+            <motion.article key={e.id} {...rise} className={card}>
               <h3 className="font-serif text-xl">{e.role}</h3>
               <p className="text-sm font-semibold">{e.org} · {e.period}</p>
               <p className="mt-2">{e.detail}</p>
-            </article>
+            </motion.article>
           ))}
         </div>
 
-        <h2 className={heading}>Skills</h2>
+        <h2 id="skills" className={heading}>Skills</h2>
         <div className="grid gap-4 sm:grid-cols-2">
           {skills.map(s => (
             <div key={s.id} className={card}><h3 className="font-serif text-xl">{s.category}</h3><p className="mt-2">{s.items}</p></div>
           ))}
         </div>
+        <h2 id="github" className={heading}>Latest on GitHub</h2>
+        {repos.length === 0 && <p>GitHub activity is not available right now.</p>}
+        <div className="grid gap-4 sm:grid-cols-2">
+          {repos.map(g => (
+            <motion.a key={g.name} {...rise} href={g.html_url} className={card}>
+              <h3 className="font-serif text-xl">{g.name}</h3>
+              <p className="text-sm">{g.language ?? 'Mixed'} · updated {new Date(g.pushed_at).toLocaleDateString()}</p>
+            </motion.a>
+          ))}
+        </div>
       </div>
+    <button onClick={() => { setPicked(''); setOpen(true) }} className="fixed right-5 bottom-5 cursor-pointer rounded-full bg-pink-700 px-5 py-3 font-semibold text-white shadow-xl">Search · Ctrl+K</button>
+    {open && <Palette close={() => setOpen(false)} />}
     </main>
+    </MotionConfig>
   )
 }
