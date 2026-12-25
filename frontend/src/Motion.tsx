@@ -67,11 +67,11 @@ export function Journey({ stops }: { stops: Stop[] }) {
       <motion.span aria-hidden style={{ top }} className="absolute left-4 z-10 -translate-x-1/2 -translate-y-1/2 text-4xl text-pink-600 md:left-1/2">✿</motion.span>
       {stops.map((s, i) => (
         <motion.article key={s.id} initial={{ opacity: 0, x: i % 2 ? 80 : -80 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ amount: 0.4 }}
-          className={`relative mb-8 ml-12 md:ml-0 md:w-[44%] ${i % 2 ? 'md:ml-[56%]' : 'md:text-right'}`}>
-          <span aria-hidden className={`absolute top-6 -left-8 h-5 w-5 -translate-x-1/2 rounded-full border-4 bg-white ${s.openSource ? 'border-orange-400' : 'border-purple-500'} ${i % 2 ? 'md:-left-[13.6%]' : 'md:left-[113.6%]'}`} />
-          <div className={`rounded-3xl p-5 shadow-lg ${s.openSource ? 'bg-orange-50' : 'bg-white/85'}`}>
+          className={`relative mb-8 ml-12 md:ml-0 md:w-[46%] ${i % 2 ? 'md:ml-[54%]' : 'md:text-right'}`}>
+          <span aria-hidden className={`absolute top-9 -left-8 h-5 w-5 -translate-x-1/2 rounded-full border-4 bg-white ${s.openSource ? 'border-orange-400' : 'border-purple-500'} ${i % 2 ? 'md:-left-[8.7%]' : 'md:left-[108.7%]'}`} />
+          <div className={`rounded-3xl p-8 text-lg shadow-lg ${s.openSource ? 'bg-orange-50' : 'bg-white/85'}`}>
             <p className="font-bold text-pink-700">{s.month}{s.openSource && ' · open source'}</p>
-            <h3 className="font-serif text-2xl">{s.title}</h3>
+            <h3 className="font-serif text-3xl">{s.title}</h3>
             <p className="mt-1">{s.detail}</p>
           </div>
         </motion.article>
@@ -88,7 +88,7 @@ export function Conveyor({ items, reverse }: { items: string; reverse: boolean }
       <div className={`flex w-max ${reverse ? 'slide-back' : 'slide'}`}>
         {[0, 1, 2, 3].map(copy => (
           <div key={copy} aria-hidden={copy > 0} className="flex gap-4 pr-4">
-            {chips.map(c => <span key={c} className="rounded-full bg-white/85 px-6 py-3 font-bold whitespace-nowrap shadow">{c}</span>)}
+            {chips.map(c => <span key={c} className="rounded-full bg-white/85 px-9 py-5 text-xl font-bold whitespace-nowrap shadow">{c}</span>)}
           </div>
         ))}
       </div>

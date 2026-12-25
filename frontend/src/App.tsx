@@ -13,7 +13,7 @@ const get = async <T,>(path: string): Promise<T> => {
 }
 type Repo = { name: string; html_url: string; language: string | null; pushed_at: string }
 const rise = { initial: { opacity: 0, y: 30 }, whileInView: { opacity: 1, y: 0 }, viewport: { once: false, amount: 0.2 }, transition: { duration: 0.6 } }
-const card = 'rounded-3xl bg-white/80 p-6 shadow-lg hover:shadow-2xl'
+const card = 'rounded-3xl bg-white/80 p-8 text-lg shadow-lg md:p-10 hover:shadow-2xl'
 
 export default function App() {
   const [projects, setProjects] = useState<Project[]>([])
@@ -80,12 +80,12 @@ export default function App() {
         </div>
         <div className="flex flex-col gap-10">
           {projects.filter(uses).map((p, i) => (
-            <motion.div className={`w-full md:w-2/3 ${i % 2 ? 'self-end' : 'self-start'}`} key={p.id} id={`project-${p.id}`} layout {...rise} initial={{ opacity: 0, x: i % 2 ? 60 : -60, rotate: i % 2 ? 2 : -2 }} whileInView={{ opacity: 1, x: 0, rotate: 0 }} whileHover={{ y: -8 }}><article className={`${card} h-full`}>
+            <motion.div className={`w-full md:w-4/5 ${i % 2 ? 'self-end' : 'self-start'}`} key={p.id} id={`project-${p.id}`} layout {...rise} initial={{ opacity: 0, x: i % 2 ? 60 : -60, rotate: i % 2 ? 2 : -2 }} whileInView={{ opacity: 1, x: 0, rotate: 0 }} whileHover={{ y: -8 }}><article className={`${card} h-full`}>
               <span aria-hidden className="float-right font-serif text-6xl text-pink-300">0{i + 1}</span>
-              <h3 className="font-serif text-3xl">{p.title}</h3>
-              <p className="text-sm">{p.period}</p>
+              <h3 className="font-serif text-4xl">{p.title}</h3>
+              <p className="mt-1 text-base">{p.period}</p>
               <p className="mt-2">{p.summary}</p>
-              <p className="mt-4 text-sm font-semibold text-pink-700">{p.stack}</p>
+              <p className="mt-5 text-base font-semibold text-pink-700">{p.stack}</p>
             </article></motion.div>
           ))}
         </div>
@@ -104,7 +104,7 @@ export default function App() {
         <div className="grid gap-4 sm:grid-cols-2">
           {repos.map(g => (
             <motion.a key={g.name} {...rise} href={g.html_url} className={card}>
-              <h3 className="font-serif text-xl">{g.name}</h3>
+              <h3 className="font-serif text-2xl">{g.name}</h3>
               <p className="text-sm">{g.language ?? 'Mixed'} · updated {new Date(g.pushed_at).toLocaleDateString()}</p>
             </motion.a>
           ))}
