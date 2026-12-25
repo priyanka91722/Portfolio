@@ -51,7 +51,7 @@ export function Roles() {
   const roles = ['Full Stack Developer', 'Open Source Contributor', 'Always building something']
   const [i, setI] = useState(0)
   useEffect(() => { const t = setInterval(() => setI(n => (n + 1) % roles.length), 2500); return () => clearInterval(t) }, [roles.length])
-  return <motion.p key={i} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="mt-4 text-2xl font-bold text-pink-700">{roles[i]}</motion.p>
+  return <motion.p key={i} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="mt-8 w-fit rounded-full bg-white px-7 py-3 text-3xl font-bold text-pink-700 shadow-lg">{roles[i]}</motion.p>
 }
 
 export type Stop = { id: number; month: string; title: string; detail: string; openSource: boolean }

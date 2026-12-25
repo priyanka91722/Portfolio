@@ -49,24 +49,18 @@ export default function App() {
     <main className="min-h-screen bg-gradient-to-br from-pink-100 via-purple-100 to-orange-100 overflow-x-clip px-6 py-16 text-purple-950">
       <Scenery />
       <div className="relative mx-auto max-w-6xl">
-        <header className="grid min-h-[80vh] items-center gap-10 md:grid-cols-[3fr_2fr]">
+        <header className="flex min-h-[90vh] items-center">
           <div>
-            <p className="font-semibold">✿ Mumbai</p>
-            <motion.h1 initial={{ opacity: 0, x: -60 }} animate={{ opacity: 1, x: 0 }} className="mt-4 font-serif text-6xl md:text-7xl">Hi, I’m <em className="text-pink-700">Priyanka</em> Chavan.</motion.h1>
+            <p className="text-2xl font-semibold">✿ Mumbai</p>
+            <motion.h1 initial={{ opacity: 0, x: -60 }} animate={{ opacity: 1, x: 0 }} className="mt-4 font-serif text-7xl leading-[1.05] md:text-9xl">Hi, I’m <em className="text-pink-700">Priyanka</em> Chavan.</motion.h1>
             <Roles />
-            <p className="mt-4 max-w-xl text-lg">Computer Engineering student with hands-on experience in full-stack development and Java through internships, academic projects and open source contributions. Focused on backend development and building web applications.</p>
-            <p className="mt-4 font-semibold">B.E. Computer Engineering, St. Francis Institute of Technology, 2023 – 2027</p>
-            <p className="mt-6 flex flex-wrap gap-3 font-semibold">
+            <p className="mt-8 max-w-4xl text-2xl leading-relaxed">Computer Engineering student with hands-on experience in full-stack development and Java through internships, academic projects and open source contributions. Focused on backend development and building web applications.</p>
+            <p className="mt-6 text-xl font-semibold">B.E. Computer Engineering, St. Francis Institute of Technology, 2023 – 2027</p>
+            <p className="mt-10 flex flex-wrap gap-4 text-xl font-semibold">
               {[['Email', 'mailto:priyankachavan220406@gmail.com'], ['LinkedIn', 'https://linkedin.com/in/priyankachavan220406'], ['GitHub', 'https://github.com/priyanka91722']].map(([name, url]) => (
-                <a key={name} href={url} className="rounded-full bg-pink-700 px-5 py-3 text-white">{name}</a>
+                <a key={name} href={url} className="rounded-full bg-pink-700 px-10 py-4 text-white shadow-lg">{name}</a>
               ))}
             </p>
-          </div>
-          <div aria-hidden className="relative hidden h-96 md:block">
-            {['Java', 'Spring Boot', 'React', 'PostgreSQL', 'Python', 'Docker'].map((w, i) => (
-              <motion.span key={w} animate={{ y: [0, -22, 0] }} transition={{ duration: 3 + (i % 3), repeat: Infinity, delay: i * 0.3 }}
-                style={{ top: `${i * 16}%`, left: `${i % 2 ? 50 : 8}%` }} className="absolute rounded-full bg-white/85 px-6 py-3 text-lg font-bold shadow-lg">{w}</motion.span>
-            ))}
           </div>
         </header>
         <p className="mt-8">{status}</p>
