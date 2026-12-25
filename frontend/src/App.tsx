@@ -49,14 +49,18 @@ export default function App() {
     <main className="min-h-screen bg-gradient-to-br from-pink-100 via-purple-100 to-orange-100 overflow-x-clip px-6 py-16 text-purple-950">
       <Scenery />
       <div className="relative mx-auto max-w-6xl">
-        <header className="flex min-h-[90vh] items-center">
+        <header className="flex min-h-[85vh] items-center justify-center text-center">
           <div>
-            <p className="text-2xl font-semibold">✿ Mumbai</p>
-            <motion.h1 initial={{ opacity: 0, x: -60 }} animate={{ opacity: 1, x: 0 }} className="mt-4 font-serif text-7xl leading-[1.05] md:text-9xl">Hi, I’m <em className="text-pink-700">Priyanka</em> Chavan.</motion.h1>
+            <p className="text-xl font-semibold">✿ Mumbai</p>
+            <motion.h1 initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 1.2 }} className="mt-4 font-serif text-5xl leading-tight md:text-7xl">Hi, I’m <span className="relative inline-block"><em className="shimmer pr-2">Priyanka</em>
+                <svg aria-hidden viewBox="0 0 300 20" preserveAspectRatio="none" className="absolute -bottom-2 left-0 h-4 w-full">
+                  <motion.path d="M4 14 Q 80 2 150 11 T 296 8" fill="none" stroke="#db2777" strokeWidth="4" strokeLinecap="round" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ delay: 0.8, duration: 1.4 }} />
+                </svg>
+              </span> Chavan.</motion.h1>
             <Roles />
-            <p className="mt-8 max-w-4xl text-2xl leading-relaxed">Computer Engineering student with hands-on experience in full-stack development and Java through internships, academic projects and open source contributions. Focused on backend development and building web applications.</p>
-            <p className="mt-6 text-xl font-semibold">B.E. Computer Engineering, St. Francis Institute of Technology, 2023 – 2027</p>
-            <p className="mt-10 flex flex-wrap gap-4 text-xl font-semibold">
+            <p className="mx-auto mt-8 max-w-3xl text-xl leading-relaxed">Computer Engineering student with hands-on experience in full-stack development and Java through internships, academic projects and open source contributions. Focused on backend development and building web applications.</p>
+            <p className="mt-5 text-lg font-semibold">B.E. Computer Engineering, St. Francis Institute of Technology, 2023 – 2027</p>
+            <p className="mt-8 flex flex-wrap justify-center gap-4 text-lg font-semibold">
               {[['Email', 'mailto:priyankachavan220406@gmail.com'], ['LinkedIn', 'https://linkedin.com/in/priyankachavan220406'], ['GitHub', 'https://github.com/priyanka91722']].map(([name, url]) => (
                 <a key={name} href={url} className="rounded-full bg-pink-700 px-10 py-4 text-white shadow-lg">{name}</a>
               ))}
