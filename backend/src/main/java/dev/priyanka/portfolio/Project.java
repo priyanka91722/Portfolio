@@ -11,9 +11,11 @@ public class Project {
     private String title;
     private String summary;
     private String stack;
+    private String period;
 
     public Long getId() { return id; }
     public String getTitle() { return title; }
     public String getSummary() { return summary; }
     public String getStack() { return stack; }
+    public String getPeriod() { return period; }
 }
